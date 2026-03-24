@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dimitris Info</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; }
+        body {
+            margin: 0; padding: 20px; font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto;
+            background: linear-gradient(180deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+            background-attachment: fixed; color: white; display: flex; justify-content: center;
+        }
+        .card {
+            width: 100%; max-width: 360px; background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px; padding: 25px; border: 1px solid rgba(255,255,255,0.2);
+            text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .flags-row { display: flex; justify-content: center; gap: 18px; margin-bottom: 20px; }
+        .flag-btn { font-size: 32px; cursor: pointer; filter: grayscale(0.9); transition: 0.3s; padding: 5px; -webkit-tap-highlight-color: transparent; }
+        .flag-btn.active { filter: grayscale(0); transform: scale(1.15); border-bottom: 2px solid var(--gold); }
+        
+        h1 { color: var(--gold); letter-spacing: 3px; margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-size: 2rem; }
+        .intro {
+            background: rgba(0,0,0,0.4); padding: 18px; border-radius: 15px;
+            border-left: 5px solid var(--gold); font-style: italic; text-align: left;
+            line-height: 1.6; margin-bottom: 25px; font-size: 0.95rem;
+        }
+        .menu-btn {
+            background: rgba(255,255,255,0.1); width: 100%; border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 16px; margin-bottom: 12px; border-radius: 15px; color: white;
+            font-weight: bold; font-size: 1rem; cursor: pointer; display: flex;
+            align-items: center; gap: 12px; outline: none; -webkit-tap-highlight-color: transparent;
+        }
+        .menu-btn i { color: var(--gold); pointer-events: none; }
+        .menu-btn span { pointer-events: none; }
+
+        #overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); z-index: 99999; justify-content: center; align-items: center;
+        }
+        .popup {
+            background: white; color: #222; width: 88%; max-width: 320px;
+            border-radius: 20px; overflow: hidden; position: relative;
+        }
+        .p-head { background: linear-gradient(to right, #1a2a6c, #801313); color: white; padding: 18px; font-weight: bold; }
+        .p-text { padding: 25px; line-height: 1.7; font-size: 1.05rem; }
+        .close-x { position: absolute; top: 10px; right: 15px; color: white; font-size: 35px; cursor: pointer; line-height: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="flags-row">
+            <div class="flag-btn active" data-l="el">🇬🇷</div>
+            <div class="flag-btn" data-l="en">🇬🇧</div>
+            <div class="flag-btn" data-l="fr">🇫🇷</div>
+            <div class="flag-btn" data-l="de">🇩🇪</div>
+        </div>
+
+        <h1 id="n-val">ΔΗΜΗΤΡΗΣ</h1>
+        <div id="i-val" class="intro">"Δημήτρης: Ο γιος της γης. Ένα όνομα που κουβαλά την ορμή της φύσης και τη δύναμη της καρποφορίας, συμβολίζοντας τη σταθερότητα και τη δημιουργία."</div>
+
+        <button class="menu-btn" data-i="0"><i class="fas fa-scroll"></i> <span id="b0">Ετυμολογία & Σημασία</span></button>
+        <button class="menu-btn" data-i="1"><i class="fas fa-landmark"></i> <span id="b1">Μυθολογικές Ρίζες</span></button>
+        <button class="menu-btn" data-i="2"><i class="fas fa-cross"></i> <span id="b2">Θρησκευτική Παράδοση</span></button>
+        <button class="menu-btn" data-i="3"><i class="fas fa-sparkles"></i> <span id="b3">Προσωπικότητα</span></button>
+    </div>
+
+    <div id="overlay">
+        <div class="popup">
+            <div class="close-x">&times;</div>
+            <div id="p-t" class="p-head"></div>
+            <div id="p-d" class="p-text"></div>
+        </div>
+    </div>
+
+    <script>
+        const repo = {
+            el: { n: "ΔΗΜΗΤΡΗΣ", i: '"Δημήτρης: Ο γιος της γης. Ένα όνομα που κουβαλά την ορμή της φύσης και τη δύναμη της καρποφορίας, συμβολίζοντας τη σταθερότητα και τη δημιουργία."', b: ["Ετυμολογία & Σημασία", "Μυθολογικές Ρίζες", "Θρησκευτική Παράδοση", "Προσωπικότητα"], d: ["Προέρχεται από το αρχαιοελληνικό 'Δημήτριος', που σημαίνει 'αφιερωμένος στη Δήμητρα' (τη θεά της γεωργίας). Σημαίνει τον άνθρωπο της γης.", "Στην αρχαιότητα, το όνομα συνδέθηκε με τη γονιμότητα και τον κύκλο της ζωής, μέσω των Ελευσίνιων Μυστηρίων.", "Ο Άγιος Δημήτριος ο Μυροβλήτης, προστάτης της Θεσσαλονίκης, συμβολίζει τη γενναιότητα, τη θυσία και τη σταθερή πίστη.", "Ένας Δημήτρης διακρίνεται για την εργατικότητα, την πρακτική σκέψη και την αφοσίωση στους στόχους του. Είναι άνθρωπος της πράξης."] },
+            en: { n: "DIMITRIS", i: '"Dimitris: Son of the earth. A name carrying the momentum of nature and the power of fertility, symbolizing stability and creation."', b: ["Etymology & Meaning", "Mythological Roots", "Religious Tradition", "Personality"], d: ["Derived from 'Demetrios', meaning 'dedicated to Demeter' (goddess of agriculture).", "In antiquity, linked to fertility and the cycle of life through the Eleusinian Mysteries.", "Saint Demetrios, protector of Thessaloniki, symbolizes bravery and unwavering faith.", "A Dimitris is known for his hard work, practical thinking, and dedication to his goals."] },
+            fr: { n: "DIMITRIS", i: '"Dimitris : fils de la terre. Un nom portant l\'élan de la nature et le pouvoir de la fertilité, symbolisant la stabilité."', b: ["Étymologie", "Racines Mythologiques", "Tradition Religieuse", "Personnalité"], d: ["Vient du grec 'Demetrios', signifiant 'dédié à Déméter' (déesse de l'agriculture).", "Dans l'Antiquité, lié à la fertilité et au cycle de la vie à travers les Mystères d'Éleusis.", "Saint Dimitri, protecteur de Thessalonique, symbolise la bravoure et la foi inébranlable.", "Dimitris se distingue par son assiduité, sa pensée pratique et son dévouement."] },
+            de: { n: "DIMITRIS", i: '"Dimitris: Sohn der Erde. Ein Name, der die Kraft der Natur trägt und Stabilität sowie Schöpfung symbolisiert."', b: ["Etymologie", "Mythologie", "Tradition", "Persönlichkeit"], d: ["Abgeleitet von 'Demetrios', was 'Demeter geweiht' bedeutet (Göttin des Ackerbaus).", "In der Antike fest με dem Kreislauf des Lebens verbunden (Mysterien von Eleusis).", "Der Heilige Demetrius steht für Tapferkeit, Opferbereitschaft und tiefen Glauben.", "Ein Dimitris zeichnet sich durch Fleiß, praktisches Denken und Zielstrebigkeit aus."] }
+        };
+
+        let activeL = 'el';
+        const view = document.getElementById('overlay');
+
+        document.addEventListener('click', (e) => {
+            const f = e.target.closest('.flag-btn');
+            const m = e.target.closest('.menu-btn');
+            const c = e.target.closest('.close-x') || e.target === view;
+
+            if (f) {
+                activeL = f.dataset.l;
+                document.querySelectorAll('.flag-btn').forEach(el => el.classList.remove('active'));
+                f.classList.add('active');
+                document.getElementById('n-val').innerText = repo[activeL].n;
+                document.getElementById('i-val').innerText = repo[activeL].i;
+                for(let k=0; k<4; k++) document.getElementById('b'+k).innerText = repo[activeL].b[k];
+            }
+            if (m) {
+                const idx = m.dataset.i;
+                document.getElementById('p-t').innerText = repo[activeL].b[idx];
+                document.getElementById('p-d').innerText = repo[activeL].d[idx];
+                view.style.display = 'flex';
+            }
+            if (c) view.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
